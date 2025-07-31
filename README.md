@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🚗 Cab Dashboard System
 
 A comprehensive cab booking and management system with separate interfaces for companies and vendors.
@@ -198,3 +199,6 @@ If you encounter any issues:
 ---
 
 **Happy Coding! 🚗💨** 
+=======
+# Cab_Dashboard
+>>>>>>> 08313f9ff08e16dc79a1d6ed5f733cb39c5d1dbb
