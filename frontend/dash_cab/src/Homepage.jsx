@@ -12,7 +12,7 @@ function Homepage() {
             <div className="col-lg-6">
               <div className="hero-content">
                 <h1 className="hero-title">
-                  Your Trusted <span className="text-primary">Cab Booking</span> Platform
+                  Your Trusted<span className="text-primary">Cab Booking</span> Platform
                 </h1>
                 <p className="hero-subtitle">
                   Connect companies with reliable cab services. Manage bookings, drivers, and invoices 
@@ -145,15 +145,15 @@ function Homepage() {
               <div className="services-image">
                 <div className="stats-card">
                   <div className="stat-item">
-                    <h3>1000+</h3>
+                    <h3 style={{ color: "white" }}>1000+</h3>
                     <p>Active Users</p>
                   </div>
                   <div className="stat-item">
-                    <h3>500+</h3>
+                    <h3 style={{ color: "white" }}>500+</h3>
                     <p>Drivers</p>
                   </div>
                   <div className="stat-item">
-                    <h3>50+</h3>
+                    <h3 style={{ color: "white" }}>50+</h3>
                     <p>Companies</p>
                   </div>
                 </div>
@@ -164,7 +164,7 @@ function Homepage() {
       </section>
 
       {/* CTA Section */}
-      <section className="cta-section py-5">
+      <section className="cta-section py-5" style={{ backgroundColor: "blue" }}>
         <div className="container">
           <div className="row justify-content-center text-center">
             <div className="col-lg-8">

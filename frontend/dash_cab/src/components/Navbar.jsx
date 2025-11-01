@@ -3,6 +3,8 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
+
+
 const Navbar = ({ user, onLogout }) => {
   const [isNavCollapsed, setIsNavCollapsed] = useState(true);
   const navigate = useNavigate();
@@ -22,10 +24,10 @@ const Navbar = ({ user, onLogout }) => {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-      <div className="container">
+    <nav className="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+      <div className="container px-4">
         {/* Brand/Logo */}
-        <Link className="navbar-brand fw-bold" to="/">
+        <Link className="navbar-brand fw-bold text-primary" to="/">
           <i className="fas fa-car me-2"></i>
           DashCab
         </Link>
@@ -49,7 +51,7 @@ const Navbar = ({ user, onLogout }) => {
           <ul className="navbar-nav me-auto">
             <li className="nav-item">
               <Link 
-                className={`nav-link ${isActive('/') ? 'active' : ''}`} 
+                className={`nav-link text-primary ${isActive('/') ? 'active' : ''}`} 
                 to="/"
               >
                 Home
@@ -61,15 +63,15 @@ const Navbar = ({ user, onLogout }) => {
                   <>
                     <li className="nav-item">
                       <Link 
-                        className={`nav-link ${isActive('/vendor-dashboard') ? 'active' : ''}`} 
+                        className={`nav-link text-primary ${isActive('/vendor-dashboard') ? 'active' : ''}`} 
                         to="/vendor-dashboard"
                       >
                         Dashboard
                       </Link>
                     </li>
                     <li className="nav-item">
-                      <Link 
-                        className={`nav-link ${isActive('/vendor-dashboard/all-bookings') ? 'active' : ''}`} 
+                      <Link
+                        className={`nav-link text-primary ${isActive('/vendor-dashboard/all-bookings') ? 'active' : ''}`}
                         to="/vendor-dashboard/all-bookings"
                       >
                         Bookings
@@ -77,7 +79,7 @@ const Navbar = ({ user, onLogout }) => {
                     </li>
                     <li className="nav-item">
                       <Link 
-                        className={`nav-link ${isActive('/vendor-dashboard/live-requests') ? 'active' : ''}`} 
+                        className={`nav-link text-primary ${isActive('/vendor-dashboard/live-requests') ? 'active' : ''}`} 
                         to="/vendor-dashboard/live-requests"
                       >
                         Live Requests
@@ -89,20 +91,37 @@ const Navbar = ({ user, onLogout }) => {
                   <>
                     <li className="nav-item">
                       <Link 
-                        className={`nav-link ${isActive('/company') ? 'active' : ''}`} 
-                        to="/company"
+                        className={`nav-link text-primary ${isActive('/company') ? 'active' : ''}`} 
+                        to="/company/all-bookings"
                       >
                         Company Dashboard
                       </Link>
                     </li>
                     <li className="nav-item">
                       <Link 
-                        className={`nav-link ${isActive('/company/emp-book') ? 'active' : ''}`} 
+                        className={`nav-link text-primary ${isActive('/company/emp-book') ? 'active' : ''}`} 
                         to="/company/emp-book"
                       >
                         Employee Booking
                       </Link>
                     </li>
+                    <li className="nav-item">
+                      <Link 
+                        className={`nav-link text-primary ${isActive('/company/all-bookings') ? 'active' : ''}`} 
+                        to="/company/all-bookings"
+                      >
+                        All Bookings
+                      </Link>
+                    </li>
+                    <li className="nav-item">
+                      <Link 
+                        className={`nav-link text-primary ${isActive('/company/invoices') ? 'active' : ''}`} 
+                        to="/company/invoices"
+                      >
+                        Invoices
+                      </Link>
+                    </li>
+
                   </>
                 )}
               </>
@@ -114,7 +133,7 @@ const Navbar = ({ user, onLogout }) => {
             {user ? (
               <li className="nav-item dropdown">
                 <a
-                  className="nav-link dropdown-toggle d-flex align-items-center"
+                  className="nav-link dropdown-toggle d-flex align-items-center text-primary"
                   href="#"
                   role="button"
                   data-bs-toggle="dropdown"
@@ -125,11 +144,11 @@ const Navbar = ({ user, onLogout }) => {
                 </a>
                 <ul className="dropdown-menu dropdown-menu-end">
                   <li>
-                    <Link className="dropdown-item" to="/profile">
-                      <i className="fas fa-user me-2"></i>
-                      Profile
-                    </Link>
-                  </li>
+                      <Link className="dropdown-item" to="/profile">
+                        <i className="fas fa-user me-2"></i>
+                        Profile
+                      </Link>
+                    </li>
                   <li>
                     <Link className="dropdown-item" to="/settings">
                       <i className="fas fa-cog me-2"></i>
@@ -151,13 +170,13 @@ const Navbar = ({ user, onLogout }) => {
             ) : (
               <>
                 <li className="nav-item">
-                  <Link className="nav-link" to="/login">
+                  <Link className="nav-link text-primary" to="/login">
                     <i className="fas fa-sign-in-alt me-1"></i>
                     Login
                   </Link>
                 </li>
                 <li className="nav-item">
-                  <Link className="nav-link btn btn-outline-light btn-sm ms-2" to="/signup">
+                  <Link className="nav-link btn btn-outline-primary btn-sm ms-2 text-primary" to="/signup">
                     <i className="fas fa-user-plus me-1"></i>
                     Sign Up
                   </Link>
@@ -171,4 +190,4 @@ const Navbar = ({ user, onLogout }) => {
   );
 };
 
-export default Navbar; 
+export default Navbar;

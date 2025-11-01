@@ -65,76 +65,123 @@ const CompanyDashboard = () => {
   }
 
   return (
-    <div>
-      <h2 className="text-primary mb-4">📊 Company Dashboard</h2>
+    <div className="container-fluid px-4">
+      <div className="text-center mb-5">
+        <h2 className="text-primary fw-bold">
+          <i className="fas fa-tachometer-alt me-2"></i>
+          Company Dashboard
+        </h2>
+      </div>
       
       {/* Stats Cards */}
-      <div className="row mb-4">
-        <div className="col-md-3">
-          <div className="card text-white bg-primary mb-3">
-            <div className="card-body text-center">
-              <h5 className="card-title">📦 Total Bookings</h5>
-              <h3>{stats.total}</h3>
+      <div className="row g-4 mb-5">
+        <div className="col-md-6">
+          <div className="card border-0 shadow-sm h-100">
+            <div className="card-body p-4">
+              <div className="d-flex align-items-center">
+                <div className="flex-shrink-0 me-3">
+                  <div className="p-3 bg-primary bg-opacity-10 rounded-circle">
+                    <i className="fas fa-cube fa-2x text-primary"></i>
+                  </div>
+                </div>
+                <div className="flex-grow-1">
+                  <h6 className="text-muted mb-1">Total Bookings</h6>
+                  <h2 className="mb-0 text-primary fw-bold">{stats.total}</h2>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div className="col-md-3">
-          <div className="card text-white bg-success mb-3">
-            <div className="card-body text-center">
-              <h5 className="card-title">✅ Completed Rides</h5>
-              <h3>{stats.completed}</h3>
+        <div className="col-md-6">
+          <div className="card border-0 shadow-sm h-100">
+            <div className="card-body p-4">
+              <div className="d-flex align-items-center">
+                <div className="flex-shrink-0 me-3">
+                  <div className="p-3 bg-success bg-opacity-10 rounded-circle">
+                    <i className="fas fa-check-circle fa-2x text-success"></i>
+                  </div>
+                </div>
+                <div className="flex-grow-1">
+                  <h6 className="text-muted mb-1">Completed Rides</h6>
+                  <h2 className="mb-0 text-success fw-bold">{stats.completed}</h2>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div className="col-md-3">
-          <div className="card text-dark bg-warning mb-3">
-            <div className="card-body text-center">
-              <h5 className="card-title">🕒 Pending</h5>
-              <h3>{stats.pending}</h3>
+        <div className="col-md-6">
+          <div className="card border-0 shadow-sm h-100">
+            <div className="card-body p-4">
+              <div className="d-flex align-items-center">
+                <div className="flex-shrink-0 me-3">
+                  <div className="p-3 bg-warning bg-opacity-10 rounded-circle">
+                    <i className="fas fa-clock fa-2x text-warning"></i>
+                  </div>
+                </div>
+                <div className="flex-grow-1">
+                  <h6 className="text-muted mb-1">Pending</h6>
+                  <h2 className="mb-0 text-warning fw-bold">{stats.pending}</h2>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div className="col-md-3">
-          <div className="card text-white bg-danger mb-3">
-            <div className="card-body text-center">
-              <h5 className="card-title">❌ Declined</h5>
-              <h3>{stats.declined}</h3>
+        <div className="col-md-6">
+          <div className="card border-0 shadow-sm h-100">
+            <div className="card-body p-4">
+              <div className="d-flex align-items-center">
+                <div className="flex-shrink-0 me-3">
+                  <div className="p-3 bg-danger bg-opacity-10 rounded-circle">
+                    <i className="fas fa-times-circle fa-2x text-danger"></i>
+                  </div>
+                </div>
+                <div className="flex-grow-1">
+                  <h6 className="text-muted mb-1">Declined</h6>
+                  <h2 className="mb-0 text-danger fw-bold">{stats.declined}</h2>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Welcome Message */}
-      <div className="card shadow">
-        <div className="card-body">
-          <h5 className="card-title">Welcome to Your Company Dashboard</h5>
-          <p className="card-text">
-            Manage your company's cab bookings, track employee trips, and view invoices all in one place.
-          </p>
-          <div className="row mt-3">
+      {/* Quick Actions */}
+      <div className="card border-0 shadow-sm">
+        <div className="card-body p-4">
+          <h5 className="card-title text-center mb-4">Quick Actions</h5>
+          <div className="row g-4">
             <div className="col-md-4">
-              <div className="text-center">
-                <h6>🚖 Book a Cab</h6>
-                <p className="text-muted">Schedule employee trips</p>
-                <Link to="/company/emp-book" className="btn btn-primary btn-sm">
+              <div className="p-4 rounded-3 bg-light text-center h-100">
+                <div className="d-inline-block p-3 bg-primary bg-opacity-10 rounded-circle mb-3">
+                  <i className="fas fa-car-side fa-2x text-primary"></i>
+                </div>
+                <h5 className="fw-bold mb-2">Book a Cab</h5>
+                <p className="text-muted mb-4">Schedule employee trips</p>
+                <Link to="/company/emp-book" className="btn btn-primary px-4">
                   Book Now
                 </Link>
               </div>
             </div>
             <div className="col-md-4">
-              <div className="text-center">
-                <h6>📋 View Bookings</h6>
-                <p className="text-muted">Track all employee bookings</p>
-                <Link to="/company/all-bookings" className="btn btn-info btn-sm">
+              <div className="p-4 rounded-3 bg-light text-center h-100">
+                <div className="d-inline-block p-3 bg-primary bg-opacity-10 rounded-circle mb-3">
+                  <i className="fas fa-list-alt fa-2x text-primary"></i>
+                </div>
+                <h5 className="fw-bold mb-2">View Bookings</h5>
+                <p className="text-muted mb-4">Track all employee bookings</p>
+                <Link to="/company/all-bookings" className="btn btn-primary px-4">
                   View All
                 </Link>
               </div>
             </div>
             <div className="col-md-4">
-              <div className="text-center">
-                <h6>🧾 Invoices</h6>
-                <p className="text-muted">Manage billing and invoices</p>
-                <Link to="/company/invoices" className="btn btn-success btn-sm">
+              <div className="p-4 rounded-3 bg-light text-center h-100">
+                <div className="d-inline-block p-3 bg-primary bg-opacity-10 rounded-circle mb-3">
+                  <i className="fas fa-file-invoice-dollar fa-2x text-primary"></i>
+                </div>
+                <h5 className="fw-bold mb-2">Invoices</h5>
+                <p className="text-muted mb-4">Manage billing and invoices</p>
+                <Link to="/company/invoices" className="btn btn-primary px-4">
                   View Invoices
                 </Link>
               </div>

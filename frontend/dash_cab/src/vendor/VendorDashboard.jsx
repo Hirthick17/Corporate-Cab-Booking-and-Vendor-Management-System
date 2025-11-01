@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link,Outlet } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function VendorDashboard() {
@@ -41,32 +42,41 @@ function VendorDashboard() {
           </p>
           <div className="row mt-3">
             <div className="col-md-3">
-              <div className="text-center">
-                <h6>📋 All Bookings</h6>
-                <p className="text-muted">View all bookings</p>
-              </div>
+              <Link to="/vendor-dashboard/all-bookings" className="text-decoration-none">
+                <div className="text-center">
+                  <h6>📋 All Bookings</h6>
+                  <p className="text-muted">View all bookings</p>
+                </div>
+              </Link>
             </div>
             <div className="col-md-3">
-              <div className="text-center">
-                <h6>🚖 Live Requests</h6>
-                <p className="text-muted">Handle incoming requests</p>
-              </div>
+              <Link to="/vendor-dashboard/live-requests" className="text-decoration-none">
+                <div className="text-center">
+                  <h6>🚖 Live Requests</h6>
+                  <p className="text-muted">Handle incoming requests</p>
+                </div>
+              </Link>
             </div>
             <div className="col-md-3">
-              <div className="text-center">
-                <h6>👥 Drivers</h6>
-                <p className="text-muted">Manage your drivers</p>
-              </div>
+              <Link to="/vendor-dashboard/drivers" className="text-decoration-none">
+                <div className="text-center">
+                  <h6>👥 Drivers</h6>
+                  <p className="text-muted">Manage your drivers</p>
+                </div>
+              </Link>
             </div>
             <div className="col-md-3">
-              <div className="text-center">
-                <h6>🚗 Vehicles</h6>
-                <p className="text-muted">Manage your fleet</p>
-              </div>
+              <Link to="/vendor-dashboard/vehicles" className="text-decoration-none">
+                <div className="text-center">
+                  <h6>🚗 Vehicles</h6>
+                  <p className="text-muted">Manage your fleet</p>
+                </div>
+              </Link>
             </div>
           </div>
         </div>
       </div>
+      <Outlet />
     </div>
   );
 }

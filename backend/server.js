@@ -516,6 +516,69 @@ app.get('/open-market', authenticateToken, (req, res) => {
   });
 });
 
+app.post('/vendor-dashboard/manual-bookings', (req, res) => {
+  // Example: Save booking to database
+  const {
+    customer_name,
+    pickup_location,
+    drop_location,
+    date,
+    start_time,
+    end_time,
+    vehicle,
+    email,
+    mobile,
+    status = 'Pending'
+  } = req.body;
+
+  console.log("Received Manual Booking Request", req.body);
+
+  // Generate booking_id or use your existing logic
+  const booking_id = Date.now().toString(); // Example only
+
+  const sql = `
+    INSERT INTO bookings 
+      (booking_id, customer_name, pickup_location, drop_location, date, start_time, end_time, status, email, mobile_number, vehicle)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `;
+  const values = [
+    booking_id,
+    customer_name,
+    pickup_location,
+    drop_location,
+    date,
+    start_time,
+    end_time,
+    status,
+    email,
+    mobile,
+    vehicle
+  ];
+
+  db.query(sql, values, (err, result) => {
+    if (err) {
+      console.error("❌ Failed to insert manual booking:", err);
+      return res.status(500).json({ message: "Booking failed", error: err });
+    }
+    return res.status(200).json({ message: "Manual booking created successfully", booking_id });
+  });
+});
+
+app.get("/vendor-dashboard/all-bookings", (req, res) => {
+  const sql = "SELECT * FROM bookings";
+  db.query(sql, (err, results) => {
+    if (err) {
+      console.error("SQL Error:", err);
+      return res.status(500).json({ error: "Database error" });
+    }
+    console.log("All booking results:", results);
+    res.json(results);
+  });
+});
+
+
+
+
 // Server Start
 app.listen(3001, () => {
     console.log("Server running on port 3001");

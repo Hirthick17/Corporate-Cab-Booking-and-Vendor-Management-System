@@ -14,6 +14,7 @@ import AllBookings from './company/Allbookings';
 
 // Vendor Feature Pages
 import LiveRequest from './vendor/LiveRequest';
+import Bookings from './vendor/AllBookings';
 import Drivers from './vendor/Drivers';
 import Vehicles from './vendor/Vehicles';
 import ManualBooking from './vendor/ManualBooking';
@@ -70,8 +71,8 @@ function App() {
           <VendorDashboard />
         </Layout>
       }>
-        <Route index element={<AllBookings />} />
-        <Route path="all-bookings" element={<AllBookings />} />
+        <Route index element={<Bookings />} />
+        <Route path="all-bookings" element={<Bookings />} />
         <Route path="live-requests" element={<LiveRequest />} />
         <Route path="drivers" element={<Drivers />} />
         <Route path="vehicles" element={<Vehicles />} />

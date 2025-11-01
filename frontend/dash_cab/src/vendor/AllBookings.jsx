@@ -1,40 +1,47 @@
+// src/pages/company/AllBookings.jsx
+
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-function AllBookings() {
+function Bookings() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      const payload = JSON.parse(atob(token.split(".")[1]));
+      console.log("Decoded Token Payload:", payload); 
+    }
     fetchBookings();
   }, []);
 
   const fetchBookings = async () => {
-    const token = localStorage.getItem('token');
-    
+    const token = localStorage.getItem("token");
     if (!token) {
-      setError('❌ Please login first.');
+      setError("❌ Please login first.");
       setLoading(false);
       return;
     }
 
     try {
-      const response = await axios.get("http://localhost:3001/bookings", {
-        headers: {
-          'Authorization': `Bearer ${token}`
+      const response = await axios.get(
+        "http://localhost:3001/vendor-dashboard/all-bookings",
+        {
+          headers: { Authorization: `Bearer ${token}` },
         }
-      });
+      );
       setBookings(response.data);
-      setLoading(false);
     } catch (err) {
       console.error("Error fetching bookings:", err);
       if (err.response?.status === 401) {
-        setError('❌ Please login again.');
+        setError("❌ Please login again.");
       } else {
-        setError('❌ Failed to fetch bookings.');
+        setError("❌ Failed to fetch bookings.");
       }
+    } finally {
       setLoading(false);
     }
   };
@@ -67,7 +74,9 @@ function AllBookings() {
         {bookings.length === 0 ? (
           <div className="text-center py-5">
             <h5 className="text-muted">No bookings found</h5>
-            <p className="text-muted">Bookings will appear here once created.</p>
+            <p className="text-muted">
+              Bookings will appear here once created.
+            </p>
           </div>
         ) : (
           <div className="table-responsive">
@@ -84,38 +93,51 @@ function AllBookings() {
                   <th>Date</th>
                   <th>Status</th>
                   <th>Vehicle</th>
-                  <th>Driver</th>
+                  <th>Driver ID</th>
                 </tr>
               </thead>
               <tbody>
-                {bookings.map((booking, index) => (
-                  <tr key={booking.id}>
-                    <td>{index + 1}</td>
+                {bookings.map((booking, idx) => (
+                  <tr key={booking.booking_id}>
+                    <td>{idx + 1}</td>
                     <td>
-                      <span className="badge bg-secondary">{booking.booking_id}</span>
+                      <span className="badge bg-secondary">
+                        {booking.booking_id}
+                      </span>
                     </td>
                     <td>{booking.customer_name}</td>
-                    <td>{booking.mobile_number || 'N/A'}</td>
-                    <td>{booking.email || 'N/A'}</td>
+                    <td>{booking.mobile_number || "N/A"}</td>
+                    <td>{booking.email || "N/A"}</td>
                     <td>
-                      <small className="text-muted">{booking.pickup_location}</small>
+                      <small className="text-muted">
+                        {booking.pickup_location}
+                      </small>
                     </td>
                     <td>
-                      <small className="text-muted">{booking.drop_location}</small>
+                      <small className="text-muted">
+                        {booking.drop_location}
+                      </small>
                     </td>
                     <td>{new Date(booking.date).toLocaleDateString()}</td>
                     <td>
-                      <span className={`badge ${
-                        booking.status === 'Pending' ? 'bg-warning' :
-                        booking.status === 'Accepted' ? 'bg-info' :
-                        booking.status === 'Completed' ? 'bg-success' :
-                        booking.status === 'Declined' ? 'bg-danger' : 'bg-secondary'
-                      }`}>
+                      <span
+                        className={`badge ${
+                          booking.status === "Pending"
+                            ? "bg-warning"
+                            : booking.status === "Accepted"
+                            ? "bg-info"
+                            : booking.status === "Completed"
+                            ? "bg-success"
+                            : booking.status === "Declined"
+                            ? "bg-danger"
+                            : "bg-secondary"
+                        }`}
+                      >
                         {booking.status}
                       </span>
                     </td>
                     <td>{booking.vehicle || "—"}</td>
-                    <td>{booking.driver_name || "—"}</td>
+                    <td>{booking.driver_id || "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -127,4 +149,4 @@ function AllBookings() {
   );
 }
 
-export default AllBookings;
+export default Bookings;

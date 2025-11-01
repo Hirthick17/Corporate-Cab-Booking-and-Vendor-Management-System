@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
-import Header from './Header';
+
 
 const Layout = ({ 
   children, 
@@ -21,11 +21,11 @@ const Layout = ({
   };
 
   return (
-    <div className="layout-wrapper">
+    <div className="layout-wrapper min-vh-100 d-flex flex-column">
       {/* Navbar */}
-      <Navbar user={user} onLogout={onLogout} />
+      <Navbar user={user} onLogout={onLogout} className="shadow-sm" />
 
-      <div className="d-flex">
+      <div className="d-flex flex-grow-1">
         {/* Sidebar */}
         {showSidebar && user && (
           <Sidebar 
@@ -37,23 +37,7 @@ const Layout = ({
         )}
 
         {/* Main Content */}
-        <div 
-          className="flex-grow-1 main-content"
-          style={{ 
-            marginLeft: showSidebar && user ? (sidebarCollapsed ? '60px' : '250px') : '0',
-            transition: 'margin-left 0.3s ease'
-          }}
-        >
-          {/* Header */}
-          {showHeader && (
-            <Header 
-              title={title}
-              subtitle={subtitle}
-              breadcrumbs={breadcrumbs}
-              actions={actions}
-            />
-          )}
-
+        <div className="flex-grow-1 main-content bg-light">
           {/* Page Content */}
           <div className="container-fluid p-4">
             {children}
